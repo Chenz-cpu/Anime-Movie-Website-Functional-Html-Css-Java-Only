@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cinema Club — Premium Anime Experience</title>
+  
+  <!-- Font Awesome Icons & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Fullscreen Background Cover Artwork -->
+  <div class="bg-slider">
+    <!-- Replace the URL inside style="" with your preferred Yami background image URL -->
+    <div class="bg-slide active" style="background-image: url('https://images.alphacoders.com/129/1298813.png');"></div>
+    <div class="bg-overlay"></div>
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <header class="navbar">
+    <div class="logo">
+      <span class="logo-accent">CINEMA</span> CLUB
+    </div>
+
+    <nav class="nav-links">
+      <a href="#home" class="nav-item active" data-target="home">Home</a>
+      <a href="#schedule" class="nav-item" data-target="schedule">Schedule</a>
+      <a href="#new" class="nav-item" data-target="new">New Releases</a>
+      <a href="#movies" class="nav-item" data-target="movies">Movies Catalog</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="globalSearch" placeholder="Search catalog...">
+      </div>
+      <button class="btn-signin">Sign In</button>
+    </div>
+  </header>
+
+  <!-- MAIN SPA CONTENT CONTAINER -->
+  <main class="main-container">
+
+    <!-- 1. HOME SECTION -->
+    <section id="home" class="content-section active">
+      <div class="hero-content">
+        <div class="featured-badge"><i class="fa-solid fa-fire"></i> FEATURED PREMIERE</div>
+        <h1 class="movie-title">BLACK CLOVER</h1>
+        <p class="hero-description">Sword of the Wizard King — As a boy who cannot use magic fights for the title of Wizard King, four banished former Wizard Kings return to destroy the Clover Kingdom.</p>
+        <div class="movie-meta">
+          <button class="btn-orange" id="openBookingBtn"><i class="fa-solid fa-ticket"></i> Book Tickets</button>
+          <div class="release-info">
+            <span>September 22, 2026</span>
+            <small>IMAX 3D • Dolby Atmos</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- VISIBLE WATCH TRAILER TRIGGER (Direct HTML Anchor) -->
+      <a href="#trailerModal" class="trailer-card-trigger" id="openTrailerBtn" aria-label="Watch Trailer">
+        <div class="play-ring">
+          <div class="play-icon-visible">
+            <i class="fa-solid fa-play"></i>
+          </div>
+        </div>
+        <div class="trailer-text">
+          <span class="trailer-tag">OFFICIAL TRAILER</span>
+          <span class="trailer-action">Watch Now <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </a>
+    </section>
+
+    <!-- 2. SCHEDULE SECTION -->
+    <section id="schedule" class="content-section">
+      <div class="section-header">
+        <h2 class="section-heading">Showtime Schedule</h2>
+        <span class="section-subtitle">Today's Screenings & Digital Hall Status</span>
+      </div>
+      <div class="schedule-grid" id="scheduleContainer"></div>
+    </section>
+
+    <!-- 3. NEW RELEASES SECTION -->
+    <section id="new" class="content-section">
+      <div class="section-header">
+        <h2 class="section-heading">Upcoming Premieres</h2>
+        <span class="section-subtitle">Fresh Drops & Exclusive Screenings</span>
+      </div>
+      <div class="cards-grid" id="newContainer"></div>
+    </section>
+
+    <!-- 4. MOVIES CATALOG SECTION -->
+    <section id="movies" class="content-section">
+      <div class="section-header flex-header">
+        <div>
+          <h2 class="section-heading">Anime Movie Catalog</h2>
+          <span class="section-subtitle">Explore Our Entire Archive</span>
+        </div>
+        <div class="catalog-filters">
+          <button class="filter-btn active" data-filter="All">All</button>
+          <button class="filter-btn" data-filter="Action">Action</button>
+          <button class="filter-btn" data-filter="Fantasy">Fantasy</button>
+          <button class="filter-btn" data-filter="Sci-Fi">Sci-Fi</button>
+        </div>
+      </div>
+      <div class="catalog-grid" id="catalogContainer"></div>
+    </section>
+
+  </main>
+
+<!-- VIDEO TRAILER MODAL POPUP -->
+<div class="modal" id="trailerModal">
+  <div class="modal-overlay" id="closeTrailerOverlay"></div>
+  <div class="modal-content video-content">
+    <button class="close-modal-btn" id="closeTrailerBtn">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div class="iframe-container">
+      <video id="trailerVideo" controls preload="metadata" style="width: 100%; height: 100%; object-fit: contain;">
+        <source src="blackclover.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+</div>
+
+  <!-- BOOKING TICKETS MODAL FORM -->
+  <div class="modal" id="bookingModal">
+    <div class="modal-overlay" id="closeBookingOverlay"></div>
+    <div class="modal-content booking-box">
+      <button class="close-modal-btn" id="closeBookingBtn"><i class="fa-solid fa-xmark"></i></button>
+
+      <div class="booking-header">
+        <h3>Reserve Tickets</h3>
+        <p>Black Clover: Sword of the Wizard King</p>
+      </div>
+
+      <form id="ticketForm" class="booking-form">
+        <div class="form-group">
+          <label for="userName">Full Name</label>
+          <input type="text" id="userName" placeholder="e.g. Asta Staria" required>
+        </div>
+
+        <div class="form-group">
+          <label for="userEmail">Email Address</label>
+          <input type="email" id="userEmail" placeholder="e.g. asta@clover.com" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="screeningTime">Showtime</label>
+            <select id="screeningTime" required>
+              <option value="10:30 AM (IMAX 3D)">10:30 AM (IMAX 3D)</option>
+              <option value="03:45 PM (IMAX 3D)">03:45 PM (IMAX 3D)</option>
+              <option value="08:50 PM (VIP Hall)">08:50 PM (VIP Hall)</option>
+            </select>
+          </div>
+          
+
+          <div class="form-group">
+            <label for="ticketCount">Seats</label>
+            <input type="number" id="ticketCount" min="1" max="10" value="2" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-orange btn-full">
+          <i class="fa-solid fa-check-circle"></i> Confirm Booking
+        </button>
+      </form>
+
+      <!-- SUCCESS CONFIRMATION -->
+      <div class="booking-success" id="bookingSuccess">
+        <i class="fa-solid fa-circle-check success-icon"></i>
+        <h3>Booking Confirmed!</h3>
+        <p id="successMessage">Your tickets have been reserved. We sent a copy to your email.</p>
+        <button class="btn-sm" id="closeSuccessBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="scrips.js"></script>
+</body>
+</html>
